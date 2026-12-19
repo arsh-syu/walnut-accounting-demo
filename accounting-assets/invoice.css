@@ -1,0 +1,127 @@
+/* Walnut Data Tech invoice template, scoped under .winv so it can sit inside any page.
+   Every measurement is in PDF points and was taken from the Canva original
+   ("GGV Invoices - Walnut .pdf", page 595.5 x 842.25 pt). */
+
+@font-face { font-family: "Manrope"; font-weight: 400; src: url("fonts/manrope-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Manrope"; font-weight: 700; src: url("fonts/manrope-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 400; src: url("fonts/poppins-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Poppins"; font-weight: 400; font-style: italic; src: url("fonts/poppins-latin-400-italic.woff2") format("woff2"); }
+@font-face { font-family: "Montserrat"; font-weight: 400; src: url("fonts/montserrat-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans"; font-weight: 400; src: url("fonts/noto-sans-latin-400-normal.woff2") format("woff2"); unicode-range: U+0000-00FF; }
+@font-face { font-family: "Noto Sans"; font-weight: 700; src: url("fonts/noto-sans-latin-700-normal.woff2") format("woff2"); unicode-range: U+0000-00FF; }
+@font-face { font-family: "Noto Sans"; font-weight: 400; src: url("fonts/noto-sans-latin-ext-400-normal.woff2") format("woff2"); unicode-range: U+0100-024F, U+20A0-20C0; }
+@font-face { font-family: "Noto Sans"; font-weight: 700; src: url("fonts/noto-sans-latin-ext-700-normal.woff2") format("woff2"); unicode-range: U+0100-024F, U+20A0-20C0; }
+
+.winv {
+  --navy: #1e1e48;      /* wordmark, rules, table lines, footer text */
+  --violet: #7d62ff;    /* logo mark */
+  --lavender: #d9d1fe;  /* table header cells */
+  --mist: #e5e0ff;      /* corner shape */
+  --line: 0.75pt;
+  --helv: "Helvetica", "Helvetica Neue", Arial, sans-serif;
+}
+
+.winv, .winv * { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* Chrome snaps text to whole CSS pixels. Laying the page out at 4x and scaling it
+   back down keeps every line within a tenth of a point of the original. */
+.winv .sheet { position: relative; width: 595.5pt; height: 841.9pt; overflow: hidden; }
+.winv .scale { width: 400%; transform: scale(0.25); transform-origin: 0 0; }
+.winv .page { position: relative; width: 595.5pt; height: 842.25pt; overflow: hidden; zoom: 4; }
+.winv .art { position: absolute; left: 0; top: 0; width: 595.5pt; height: 842.25pt; }
+.winv .abs { position: absolute; white-space: nowrap; }
+
+/* ---------- header ---------- */
+.winv .wordmark { left: 100.1pt; top: 28.66pt; font: 700 20pt/24pt "Manrope"; color: var(--navy); }
+.winv .doc-title { left: 0; top: 86.09pt; width: 594.8pt; text-align: center; font: 700 12pt/12pt var(--helv); }
+.winv .copy-label { left: 381.6pt; top: 101.73pt; font: italic 700 8.14pt/8.14pt var(--helv); }
+
+.winv .seller-name { left: 46.3pt; top: 119.25pt; font: 700 10pt/10pt var(--helv); letter-spacing: 0.126pt; }
+.winv .seller-lines { left: 46.3pt; top: 131.39pt; font: 400 8pt/9.35pt "Manrope"; letter-spacing: 0.88pt; }
+.winv .seller-lines div:first-child { margin-bottom: -0.35pt; }
+.winv .seller-lines .sup { font-size: 4.8pt; position: relative; top: -3.41pt; }
+
+.winv .dated-label { left: 381.6pt; top: 135.69pt; font: 700 9.47pt/9.47pt var(--helv); }
+.winv .dated-value { left: 381.6pt; top: 150.41pt; font: 400 10.59pt/10.59pt var(--helv); }
+.winv .invoice-no { left: 381.6pt; top: 172.75pt; font: 700 8.94pt/8.94pt var(--helv); }
+
+/* ---------- everything from "Party:" down flows, so long content pushes the rest ---------- */
+.winv .flow { position: absolute; left: 0; top: 199.58pt; width: 595.5pt; }
+
+.winv .party { margin-left: 46.3pt; width: 325pt; min-height: 84.745pt; padding-bottom: 6pt; font: 400 10pt/11.25pt "Manrope"; }
+.winv .party b { font-weight: 700; }
+.winv .party .gstin { margin-top: 11.25pt; font-weight: 700; white-space: nowrap; }
+
+/* tables: a bordered box, grid rows, and full-height vertical rules */
+.winv .tbl { position: relative; margin-left: 18.625pt; width: 558.45pt; border: var(--line) solid var(--navy); }
+.winv .tbl .v { position: absolute; width: var(--line); background: var(--navy); bottom: 0; }
+.winv .row { display: grid; }
+.winv .cell { padding-left: 5.8pt; padding-right: 1pt; min-width: 0; }
+.winv .cell:first-child { padding-left: 5.625pt; }
+
+.winv .items .row { grid-template-columns: 32.425pt 93.3pt 46.1pt 45.6pt 41pt 50.8pt 44.6pt 56.5pt 51.3pt 42.7pt 52.625pt; }
+.winv .items .title { height: 36.6pt; padding: 12.325pt 0 0 5.625pt; background: var(--lavender); border-bottom: var(--line) solid var(--navy); font: 700 7.5pt/8.4pt Arial, sans-serif; }
+.winv .items .head { height: 38.7pt; background: var(--lavender); border-bottom: var(--line) solid var(--navy); font: 700 7.5pt/10.5pt Arial, sans-serif; }
+.winv .items .head .cell { display: flex; align-items: center; padding-top: 7.475pt; padding-bottom: 9.475pt; }
+.winv .items .body { min-height: 217.45pt; padding-bottom: 8pt; font: 400 9pt/12.6pt "Poppins"; }
+.winv .items .body .row { padding-top: 4.325pt; }
+.winv .items .body .row + .row { padding-top: 9pt; }
+.winv .items .body .cell { overflow-wrap: break-word; }
+.winv .items .body .desc { padding-right: 7.5pt; }
+.winv .items .body .num { white-space: nowrap; }
+.winv .items .body .qty { text-align: center; padding-left: 0; padding-right: 0; }
+/* a list of many items: smaller type, tighter rows, a heading line across the columns, a total row */
+.winv .items .body.dense { min-height: 0; padding-bottom: 4.5pt; font-size: 8pt; line-height: 11.2pt; }
+.winv .items .body.dense .row + .row { padding-top: 2pt; }
+.winv .items .body.dense .desc { padding-right: 2pt; }
+.winv .items .body .group .span { grid-column: 2 / -1; position: relative; z-index: 1; margin: -4.325pt 0 0 0.6pt; padding-top: 4.325pt; background: #fff; padding-right: 4pt; overflow-wrap: anywhere; }
+/* several items: a rule under every row, so each item sits in its own row of the table */
+.winv .items .body.lined { padding-bottom: 0; }
+/* Two to four items: the Total row below takes its height out of the empty space, so the sheet stays one page. */
+.winv .items .body.lined:not(.dense) { min-height: 197.1pt; }
+.winv .items .body.lined .row, .winv .items .body.lined .row + .row { padding-top: 4.3pt; padding-bottom: 4.3pt; border-bottom: var(--line) solid var(--navy); }
+.winv .items .body.lined.dense .row, .winv .items .body.lined.dense .row + .row { padding-top: 1.6pt; padding-bottom: 1.6pt; }
+.winv .items .body.lined.dense .row:last-child { border-bottom: 0; } /* the Total row's own top rule follows */
+.winv .items .body.lined .group, .winv .items .body.lined.dense .group { padding-bottom: 0; }
+.winv .items .body.lined .group .span { margin-top: -4.3pt; padding-top: 4.3pt; padding-bottom: 4.3pt; }
+.winv .items .body.lined.dense .group .span { margin-top: -1.6pt; padding-top: 1.6pt; padding-bottom: 1.6pt; }
+/* More than ten lines: a tighter table, so a full invoice (every programme and term) still fits one page. */
+.winv .items .body.compact { font-size: 7.5pt; line-height: 10pt; }
+.winv .items .body.lined.compact .row, .winv .items .body.lined.compact .row + .row { padding-top: 0.9pt; padding-bottom: 0.9pt; }
+.winv .items .body.lined.compact .group .span { margin-top: -0.9pt; padding-top: 0.9pt; padding-bottom: 0.9pt; }
+.winv .items .total { border-top: var(--line) solid var(--navy); padding: 3.2pt 0 3.8pt; font: 400 9pt/12.6pt "Poppins"; }
+.winv .items .total.dense { font-size: 8pt; line-height: 11.2pt; }
+.winv .items .total.compact { padding: 2pt 0 2.4pt; font-size: 7.5pt; line-height: 10pt; }
+.winv .items .total .num { white-space: nowrap; }
+.winv .items .total .qty { text-align: center; padding-left: 0; padding-right: 0; }
+.winv .items .v { top: 36.6pt; }
+
+.winv .summary { margin-top: 6.65pt; }
+.winv .summary .row { grid-template-columns: 58.825pt 48pt 47.8pt 58.8pt 50.9pt 51.5pt 51.1pt 62.6pt 65.2pt 62.225pt; }
+.winv .summary .head { height: 33pt; background: var(--lavender); border-bottom: var(--line) solid var(--navy); font: 700 7.5pt/10.5pt "Noto Sans", Arial, sans-serif; }
+.winv .summary .head .cell { display: flex; align-items: center; padding-top: 5.675pt; padding-bottom: 5.575pt; }
+.winv .summary .vals { height: 26.25pt; font: 400 7.5pt/10.2pt "Noto Sans", Arial, sans-serif; }
+.winv .summary .vals .cell { padding-top: 8.125pt; white-space: nowrap; }
+.winv .summary .vals .grand { font-weight: 700; }
+.winv .summary .v { top: 0; }
+
+.winv .words { margin: 10.845pt 40pt 0 34.8pt; font: italic 400 8pt/10.7pt var(--helv); }
+.winv .bank-wrap { position: relative; margin-top: 4.6pt; }
+.winv .bank { margin-left: 34.8pt; font: 400 8pt/10.7pt var(--helv); }
+.winv .bank .bank-title { font-weight: 700; font-size: 9pt; margin-bottom: 0.2pt; }
+.winv .signatory { position: absolute; right: 46.4pt; bottom: -5.71pt; font: italic 400 7.6pt/10.6pt "Poppins"; white-space: nowrap; }
+.winv .notice { margin-top: 14.35pt; width: 593.4pt; text-align: center; font: 400 8.32pt/8.32pt var(--helv); }
+
+/* ---------- footer (pinned to the page) ---------- */
+.winv .foot-left { left: 59.5pt; top: 780.3pt; font: 400 7pt/11.3pt "Montserrat"; color: var(--navy); }
+.winv .foot-right { left: 399.4pt; top: 780.7pt; font: 400 7pt/10.75pt "Montserrat"; color: var(--navy); }
+
+/* ---------- additions for the Accounting section ---------- */
+.winv { color: #000; background: #fff; width: 595.5pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; text-align: left; }
+/* an invoice of another company: no Walnut logo, the seller's name in its place */
+.winv .wordmark.plain { left: 46.3pt; top: 40pt; font-size: 16pt; line-height: 20pt; }
+/* DRAFT / CANCELLED across the page until the invoice is issued */
+.winv .stamp { position: absolute; left: 0; top: 330pt; width: 595.5pt; text-align: center; font: 700 86pt/1 var(--helv);
+  letter-spacing: 6pt; color: rgba(125, 98, 255, 0.13); transform: rotate(-28deg); pointer-events: none; z-index: 5; }
+.winv .stamp.cancelled { color: rgba(200, 30, 30, 0.14); font-size: 64pt; }
+.winv .foot-rule { position: absolute; left: 59.5pt; top: 770.3pt; width: 476.4pt; height: 2.2pt; background: var(--navy); }
