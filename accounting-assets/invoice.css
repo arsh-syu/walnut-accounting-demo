@@ -1,6 +1,6 @@
 /* Walnut Data Tech invoice template, scoped under .winv so it can sit inside any page.
    Every measurement is in PDF points and was taken from the Canva original
-   ("GGV Invoices - Walnut .pdf", page 595.5 x 842.25 pt). */
+   (page 595.5 x 842.25 pt). */
 
 @font-face { font-family: "Manrope"; font-weight: 400; src: url("fonts/manrope-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Manrope"; font-weight: 700; src: url("fonts/manrope-latin-700-normal.woff2") format("woff2"); }
